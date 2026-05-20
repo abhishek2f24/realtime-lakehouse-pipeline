@@ -1,0 +1,32 @@
+name: 'lakehouse_pipeline'
+version: '1.0.0'
+config-version: 2
+
+profile: 'lakehouse_pipeline'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  lakehouse_pipeline:
+    bronze:
+      +schema: bronze
+      +tags: ["bronze"]
+      +materialized: incremental
+    silver:
+      +schema: silver
+      +tags: ["silver"]
+      +materialized: incremental
+    gold:
+      +schema: gold
+      +tags: ["gold"]
+      +materialized: incremental
+
+vars:
+  start_date: '2024-01-01'
+  high_value_threshold: 500
+  payment_sla_ms: 3000
